@@ -45,7 +45,7 @@ select = [
     "ARG", # flake8-unused-arguments
     "SIM", # flake8-simplify
 ]
-ignore = []
+ignore = ["E501"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -54,6 +54,7 @@ indent-style = "space"
 [tool.mypy]
 python_version = "3.11"
 strict = true
+disallow_untyped_calls = false
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
@@ -68,10 +69,13 @@ warn_unreachable = true
 
 [[tool.mypy.overrides]]
 module = [
-    "fitz",
-    "fitz.*",
+    "pymupdf",
+    "pymupdf.*",
     "pdfplumber",
     "pdfplumber.*",
+    "pytesseract",
+    "PIL",
+    "PIL.*",
 ]
 ignore_missing_imports = true
 

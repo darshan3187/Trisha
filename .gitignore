@@ -15,10 +15,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-Fonts/
-data/
-prompts/
-docs/
 lib/
 lib64/
 parts/
