@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  pipeline-checks:
+    name: Pipeline Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "./pipeline[dev]"
+
+      - name: Ruff Check (Lint)
+        run: |
+          cd pipeline
+          ruff check .
+
+      - name: Ruff Format Check
+        run: |
+          cd pipeline
+          ruff format --check .
+
+      - name: Mypy Type Check
+        run: |
+          cd pipeline
+          mypy src tests
+
+      - name: Pytest
+        run: |
+          cd pipeline
+          pytest
+
+      - name: Dependency Vulnerability Audit (pip-audit)
+        run: |
+          pip-audit

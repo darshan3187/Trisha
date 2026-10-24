@@ -1,0 +1,15 @@
+# Gitleaks configuration file
+# Reference: https://github.com/gitleaks/gitleaks
+
+title = "IPO Analyzer Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowed placeholder and example configurations"
+paths = [
+    '''\.env\.example$''',
+    '''docs/.*''',
+    '''README\.md$''',
+]
