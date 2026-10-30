@@ -62,6 +62,12 @@ def main(args: list[str] | None = None) -> int:
         pdf_path: Path = parsed_args.pdf_path
         out_root: Path = parsed_args.out_dir
 
+        if not pdf_path.exists() and (Path("..") / pdf_path).exists():
+            pdf_path = Path("..") / pdf_path
+
+        if not Path(".git").exists() and (Path("..") / out_root).exists():
+            out_root = Path("..") / out_root
+
         if not pdf_path.exists():
             print(f"Error: PDF file '{pdf_path}' does not exist.", file=sys.stderr)
             return 1

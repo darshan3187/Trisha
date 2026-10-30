@@ -10,9 +10,6 @@ __pycache__/
 *.so
 .Python
 build/
-Fonts/
-prompts/
-docs/
 develop-eggs/
 dist/
 downloads/
@@ -22,6 +19,9 @@ lib/
 lib64/
 parts/
 sdist/
+docs/
+Fonts/
+prompts/
 var/
 wheels/
 share/python-wheels/

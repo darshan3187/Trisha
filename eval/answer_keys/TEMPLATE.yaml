@@ -1,0 +1,198 @@
+# ==============================================================================
+# IPO Analyzer Ground Truth Answer Key Template
+# ==============================================================================
+# Instructions for Human Reviewers:
+# 1. Fill in the values directly from the official DRHP/RHP PDF.
+# 2. DO NOT convert units or calculate derived values (e.g., if printed as "in Lakhs", enter the printed number and unit: "INR Lakh").
+# 3. Enter the 1-based PDF physical page number where the number appears.
+# 4. If a field is not present in the document, leave value null and status: "not_found".
+# 5. Save a copy of this file named either <doc_hash>.yaml or <company_slug>.yaml.
+
+document_id: null       # SHA-256 hash of the PDF file (or slug matching extraction file)
+document_name: null     # e.g., "ABC Tech Solutions Limited DRHP"
+document_type: null     # "DRHP" or "RHP"
+
+company_basics:
+  name:
+    value: null
+    unit: null
+    page: null
+    note: null
+  business_summary:
+    value: null
+    unit: null
+    page: null
+    note: null
+  sector:
+    value: null
+    unit: null
+    page: null
+    note: null
+
+issue_details:
+  issue_type:
+    value: null         # "Book Built" or "Fixed Price"
+    unit: null
+    page: null
+    note: null
+  total_issue_size:
+    value: null         # Total offer size as stated
+    unit: null          # e.g., "INR Crore"
+    page: null
+    note: null
+  fresh_issue_amount:
+    value: null
+    unit: null
+    page: null
+    note: null
+  offer_for_sale_amount:
+    value: null
+    unit: null
+    page: null
+    note: null
+  face_value:
+    value: null
+    unit: null          # e.g., "INR"
+    page: null
+    note: null
+  price_band:
+    value: null         # null for DRHP, e.g., "100 - 105" for RHP
+    unit: null
+    page: null
+    note: null
+  lot_size:
+    value: null         # null for DRHP, integer for RHP
+    unit: "shares"
+    page: null
+    note: null
+  listing_exchanges:
+    value: null         # e.g., "BSE, NSE"
+    unit: null
+    page: null
+    note: null
+
+promoters_and_shareholders:
+  promoter_names:
+    value: null         # Comma-separated list or list of strings
+    unit: null
+    page: null
+    note: null
+  promoter_holding_pre_issue:
+    value: null         # Percentage, e.g., 65.5
+    unit: "%"
+    page: null
+    note: null
+  promoter_holding_post_issue:
+    value: null         # Percentage as stated, or null if undetermined
+    unit: "%"
+    page: null
+    note: null
+  promoter_pledge_details:
+    value: null
+    unit: null
+    page: null
+    note: null
+
+financials:
+  # Up to 3 fiscal years + optional stub period. Order: latest year first.
+  - period: "FY2024"
+    revenue_from_operations:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    total_income:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    profit_after_tax:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    ebitda:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    net_worth:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    total_borrowings:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    total_assets:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    cash_flow_from_operations:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    basic_eps:
+      value: null
+      unit: "INR"
+      page: null
+      note: null
+    diluted_eps:
+      value: null
+      unit: "INR"
+      page: null
+      note: null
+    nav_per_share:
+      value: null
+      unit: "INR"
+      page: null
+      note: null
+    ronw:
+      value: null
+      unit: "%"
+      page: null
+      note: null
+
+objects_of_issue:
+  general_corporate_purposes_amount:
+    value: null
+    unit: "INR Crore"
+    page: null
+    note: null
+  items:
+    - description: null
+      amount: null
+      unit: "INR Crore"
+      percentage: null
+      page: null
+
+risk_factors:
+  top_risk_factors:
+    - title: null
+      page: null
+
+litigation_summary:
+  total_litigation_amount:
+    value: null
+    unit: "INR Crore"
+    page: null
+    note: null
+
+related_party_transactions:
+  total_amount:
+    value: null
+    unit: "INR Crore"
+    page: null
+    note: null
+
+peers:
+  peer_list:
+    - peer_name: null
+      pe_ratio: null
+      pb_ratio: null
+      roe_percent: null
+      page: null

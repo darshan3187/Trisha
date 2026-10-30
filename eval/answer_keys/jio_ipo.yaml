@@ -1,0 +1,195 @@
+# ==============================================================================
+# IPO Analyzer Ground Truth Answer Key - Jio Platforms DRHP (partially filled)
+# ==============================================================================
+# Filled from publicly available reporting on the DRHP dated 19 June 2026,
+# NOT from the PDF itself. Page numbers are left null unless a source cited one.
+# Verify every value against the PDF before using it as ground truth.
+# ==============================================================================
+
+document_id: "72480c2e249eb8da19a23283ecc6dec74627ed3caa2f8c370684acf9a59a1b6d"
+document_name: "Jio Platforms IPO DRHP"
+document_type: "DRHP"
+
+company_basics:
+  name:
+    value: "Jio Platforms Limited"
+    unit: null
+    page: null
+    note: "Digital services arm of Reliance Industries; operates through subsidiary Reliance Jio Infocomm Limited"
+  business_summary:
+    value: null
+    unit: null
+    page: null
+    note: null
+  sector:
+    value: null
+    unit: null
+    page: null
+    note: null
+
+issue_details:
+  issue_type:
+    value: "Book Built"
+    unit: null
+    page: null
+    note: "100% book-built issue"
+  total_issue_size:
+    value: null
+    unit: null
+    page: null
+    note: "DRHP states size in shares, not INR; INR amount was not disclosed at DRHP stage"
+  fresh_issue_amount:
+    value: "27,00,00,000"
+    unit: "equity shares"
+    page: null
+    note: "Fresh issue of up to 27.00 crore equity shares; INR amount not stated in DRHP"
+  offer_for_sale_amount:
+    value: "Nil"
+    unit: null
+    page: null
+    note: "No Offer for Sale component"
+  face_value:
+    value: 10
+    unit: "INR"
+    page: null
+    note: null
+  price_band:
+    value: null
+    unit: null
+    page: null
+    note: null
+  lot_size:
+    value: null
+    unit: "shares"
+    page: null
+    note: null
+  listing_exchanges:
+    value: "BSE, NSE"
+    unit: null
+    page: null
+    note: null
+
+promoters_and_shareholders:
+  promoter_names:
+    value: "Reliance Industries Limited"
+    unit: null
+    page: null
+    note: null
+  promoter_holding_pre_issue:
+    value: null
+    unit: "%"
+    page: null
+    note: null
+  promoter_holding_post_issue:
+    value: null
+    unit: "%"
+    page: null
+    note: null
+  promoter_pledge_details:
+    value: null
+    unit: null
+    page: null
+    note: null
+
+financials:
+  - period: "FY2026"
+    revenue_from_operations:
+      value: 146885.3
+      unit: "INR Crore"
+      page: 68
+      note: "Consolidated. Page number comes from a secondary source; confirm physical PDF page"
+    total_income:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    profit_after_tax:
+      value: 30049.1
+      unit: "INR Crore"
+      page: 68
+      note: "Consolidated, as per DRHP. Some sites show 30,052.7 (appears to be a later restated figure); confirm in PDF"
+    ebitda:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    net_worth:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    total_borrowings:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    total_assets:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    cash_flow_from_operations:
+      value: null
+      unit: "INR Crore"
+      page: null
+      note: null
+    basic_eps:
+      value: null
+      unit: "INR"
+      page: null
+      note: null
+    diluted_eps:
+      value: null
+      unit: "INR"
+      page: null
+      note: null
+    nav_per_share:
+      value: null
+      unit: "INR"
+      page: null
+      note: null
+    ronw:
+      value: null
+      unit: "%"
+      page: null
+      note: null
+
+objects_of_issue:
+  general_corporate_purposes_amount:
+    value: null
+    unit: "INR Crore"
+    page: null
+    note: null
+  items:
+    - description: "Prepayment, in full or in part, of outstanding borrowings of material subsidiary Reliance Jio Infocomm Limited (RJIL)"
+      amount: null
+      unit: "INR Crore"
+      percentage: null
+      page: null
+
+risk_factors:
+  top_risk_factors:
+    - title: null
+      page: null
+
+litigation_summary:
+  total_litigation_amount:
+    value: null
+    unit: "INR Crore"
+    page: null
+    note: null
+
+related_party_transactions:
+  total_amount:
+    value: null
+    unit: "INR Crore"
+    page: null
+    note: null
+
+peers:
+  peer_list:
+    - peer_name: null
+      pe_ratio: null
+      pb_ratio: null
+      roe_percent: null
+      page: null

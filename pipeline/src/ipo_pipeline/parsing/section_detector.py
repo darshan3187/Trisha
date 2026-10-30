@@ -228,6 +228,17 @@ class SectionDetector:
                         )
                         break
 
+        # 2.5 Assign opening pages before the first section to summary_of_issue
+        if detected_starts:
+            earliest_page = min(val[0] for val in detected_starts.values())
+            if earliest_page > 1 and "summary_of_issue" not in detected_starts:
+                detected_starts["summary_of_issue"] = (
+                    1,
+                    "Front Cover / Summary of the Offer Document",
+                    "preliminary_cover",
+                    "high",
+                )
+
         # 3. Report missing sections explicitly
         found_names = set(detected_starts.keys())
         for rule in self.rules:
