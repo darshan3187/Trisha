@@ -64,7 +64,7 @@ def load_answer_keys(keys_dir: Path) -> list[tuple[Path, dict[str, Any]]]:
             continue
 
         try:
-            with open(file_path, "r", encoding="utf-8") as f:
+            with open(file_path, encoding="utf-8") as f:
                 data = yaml.safe_load(f)
                 if isinstance(data, dict):
                     answer_keys.append((file_path, data))
@@ -79,7 +79,7 @@ def load_extraction(doc_id: str, extracted_dir: Path) -> ExtractionOutput | None
     expected_path = extracted_dir / doc_id / "extraction.json"
     if expected_path.exists():
         try:
-            with open(expected_path, "r", encoding="utf-8") as f:
+            with open(expected_path, encoding="utf-8") as f:
                 return ExtractionOutput.model_validate_json(f.read())
         except (ValueError, OSError) as e:
             print(f"[WARNING] Could not parse extraction file {expected_path}: {e}")
@@ -103,7 +103,7 @@ def get_ledger_totals(ledger_path: Path) -> dict[str, Any]:
 
     with (
         contextlib.suppress(OSError, json.JSONDecodeError, ValueError),
-        open(ledger_path, "r", encoding="utf-8") as f,
+        open(ledger_path, encoding="utf-8") as f,
     ):
         for line in f:
             line = line.strip()
@@ -158,9 +158,7 @@ def generate_markdown_report(
 
     for d in report.document_reports:
         lines.append(f"\n### Document: {d.document_name} (`{d.document_id[:16]}...`)")
-        mismatches = [
-            r for r in d.field_results if not r.is_free_text and not r.value_match
-        ]
+        mismatches = [r for r in d.field_results if not r.is_free_text and not r.value_match]
         if not mismatches:
             lines.append("All evaluable fields matched ground truth exactly.")
         else:
@@ -246,9 +244,7 @@ def main() -> int:
             f"citation accuracy: {report.citation_accuracy_percent:.1f}%"
         )
 
-    overall_acc = (
-        (round(total_matched / total_eval * 100.0, 2)) if total_eval > 0 else 0.0
-    )
+    overall_acc = (round(total_matched / total_eval * 100.0, 2)) if total_eval > 0 else 0.0
 
     eval_report = EvaluationReport(
         total_documents=len(doc_reports),

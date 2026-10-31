@@ -47,20 +47,17 @@ def main() -> int:
         "wording_guard.py",
         "test_wording_guard.py",
         "test_llm_review.py",
+        "test_planner.py",
     ]
 
     violations_by_file = guard.scan_directory(args.root, exclude_patterns=excludes)
 
     if not violations_by_file:
-        print(
-            "[PASS] No forbidden advice terms detected across repository user-facing files."
-        )
+        print("[PASS] No forbidden advice terms detected across repository user-facing files.")
         return 0
 
     total_violations = 0
-    print(
-        f"\n[FAIL] Detected forbidden wording violations in {len(violations_by_file)} file(s):"
-    )
+    print(f"\n[FAIL] Detected forbidden wording violations in {len(violations_by_file)} file(s):")
     for file_path, violations in sorted(violations_by_file.items()):
         print(f"\nFile: {file_path}")
         for line_no, v in violations:

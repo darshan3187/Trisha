@@ -40,7 +40,7 @@ def main(args: list[str] | None = None) -> int:
         print(f"Error: Answer key not found at {key_path}", file=sys.stderr)
         return 1
 
-    with open(key_path, "r", encoding="utf-8") as f:
+    with open(key_path, encoding="utf-8") as f:
         key_data = yaml.safe_load(f)
 
     doc_id = key_data.get("document_id")
@@ -87,8 +87,7 @@ def main(args: list[str] | None = None) -> int:
             norm_pat = normalize_to_canonical(pat_val, pat_node.get("unit"))
             if norm_rev and norm_pat and norm_rev.canonical_value > 0:
                 calc_npm = round(
-                    (norm_pat.canonical_value / norm_rev.canonical_value)
-                    * Decimal(100),
+                    (norm_pat.canonical_value / norm_rev.canonical_value) * Decimal(100),
                     2,
                 )
                 print(f"  -> Hand-audited Net Profit Margin: {calc_npm}%")
@@ -107,12 +106,10 @@ def main(args: list[str] | None = None) -> int:
 
     # 2. Compare against pipeline metrics if metrics.json exists
     if metrics_file.exists():
-        with open(metrics_file, "r", encoding="utf-8") as f:
+        with open(metrics_file, encoding="utf-8") as f:
             met_data = json.load(f)
         pipeline_npm = (
-            met_data.get("financial_health", {})
-            .get("net_profit_margin", {})
-            .get("value")
+            met_data.get("financial_health", {}).get("net_profit_margin", {}).get("value")
         )
         print(f"\nPipeline Extracted Metrics ({metrics_file.name}):")
         print(f"  Pipeline Net Profit Margin: {pipeline_npm}%")

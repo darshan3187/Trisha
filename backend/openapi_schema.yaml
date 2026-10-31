@@ -1,0 +1,1807 @@
+openapi: 3.0.3
+info:
+  title: IPO Prospectus Analyzer & Exit Planner API
+  version: 1.0.0
+  description: SEBI-compliant, deterministic analysis and qualitative scorecard API
+    for Indian IPO offer documents (DRHP and RHP).
+paths:
+  /api/v1/analysis/{document_id}/start/:
+    post:
+      operationId: analysis_start_create
+      description: Initiate asynchronous pipeline analysis on an uploaded document
+        (idempotent).
+      parameters:
+      - in: path
+        name: document_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - analysis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartAnalysisRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StartAnalysisRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StartAnalysisRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisJob'
+          description: ''
+  /api/v1/analysis/jobs/{id}/:
+    get:
+      operationId: analysis_jobs_retrieve
+      description: Retrieve current per-stage status of an analysis job.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - analysis
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisJob'
+          description: ''
+  /api/v1/analysis/jobs/{id}/retry/:
+    post:
+      operationId: analysis_jobs_retry_create
+      description: Retry a failed analysis job.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - analysis
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisJob'
+          description: ''
+  /api/v1/auth/delete-account/:
+    delete:
+      operationId: auth_delete_account_destroy
+      description: Completely delete user account and associated personal data per
+        DPDP Act rights.
+      tags:
+      - auth
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: Email and password login with brute-force rate limiting.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      description: Invalidate session and authentication token.
+      tags:
+      - auth
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      description: Retrieve profile details for currently authenticated user.
+      tags:
+      - auth
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+  /api/v1/auth/password-reset/:
+    post:
+      operationId: auth_password_reset_create
+      description: Initiate password reset flow without user enumeration.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequestRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/password-reset/confirm/:
+    post:
+      operationId: auth_password_reset_confirm_create
+      description: Set new password using single-use token.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      description: User signup requiring age confirmation and distinct legal consents.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+  /api/v1/auth/verify-email/:
+    post:
+      operationId: auth_verify_email_create
+      description: Verify email address using time-limited token.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyEmailRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyEmailRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyEmailRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compare/:
+    get:
+      operationId: compare_retrieve
+      description: List summary table of all accessible reports for selection in comparison
+        UI.
+      tags:
+      - compare
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: compare_create
+      description: Build side-by-side comparison matrix for 2 or 3 selected reports.
+      tags:
+      - compare
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompareRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CompareRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CompareRequestRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/consent/accept/:
+    post:
+      operationId: consent_accept_create
+      description: Record user consent to a specific legal document version.
+      tags:
+      - consent
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcceptConsentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AcceptConsentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AcceptConsentRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsentRecord'
+          description: ''
+  /api/v1/consent/documents/:
+    get:
+      operationId: consent_documents_list
+      description: List current statutory documents, version identifiers, and draft
+        disclaimer content.
+      tags:
+      - consent
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RequiredDocumentItem'
+          description: ''
+  /api/v1/consent/withdraw-marketing/:
+    post:
+      operationId: consent_withdraw_marketing_create
+      description: Withdraw consent for marketing communications per DPDP Act rights.
+      tags:
+      - consent
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/data-rights/delete/:
+    delete:
+      operationId: data_rights_delete_destroy
+      description: Erase user's uploaded documents and personal data while keeping
+        account active.
+      tags:
+      - data-rights
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/data-rights/export/:
+    get:
+      operationId: data_rights_export_retrieve
+      description: Export complete portable JSON summary of user's personal data,
+        consent, plans, and uploads.
+      tags:
+      - data-rights
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/documents/:
+    get:
+      operationId: documents_list
+      description: List documents owned by the user plus pre-loaded public prospectuses.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - documents
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDocumentListList'
+          description: ''
+  /api/v1/documents/{id}/:
+    get:
+      operationId: documents_retrieve
+      description: Retrieve metadata for a specific document.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - documents
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentDetail'
+          description: ''
+  /api/v1/documents/{id}/delete/:
+    delete:
+      operationId: documents_delete_destroy
+      description: Delete a user-owned document and its underlying stored file.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - documents
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/documents/{id}/download/:
+    get:
+      operationId: documents_download_retrieve
+      description: Authenticated streaming endpoint for downloading the source prospectus
+        PDF.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - documents
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/documents/upload/:
+    post:
+      operationId: documents_upload_create
+      description: Upload DRHP/RHP PDF with quota verification and SHA-256 deduplication.
+      tags:
+      - documents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentUploadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DocumentUploadRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DocumentUploadRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentDetail'
+          description: ''
+  /api/v1/jobs/{id}/:
+    get:
+      operationId: jobs_retrieve
+      description: Retrieve current per-stage status of an analysis job.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - jobs
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisJob'
+          description: ''
+  /api/v1/jobs/{id}/retry/:
+    post:
+      operationId: jobs_retry_create
+      description: Retry a failed analysis job.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - jobs
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisJob'
+          description: ''
+  /api/v1/planner/:
+    get:
+      operationId: planner_list
+      description: List user's exit plans or create a new exit plan for an analyzed
+        document.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - planner
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedExitPlanList'
+          description: ''
+    post:
+      operationId: planner_create
+      description: List user's exit plans or create a new exit plan for an analyzed
+        document.
+      tags:
+      - planner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitPlan'
+          description: ''
+  /api/v1/planner/{id}/:
+    get:
+      operationId: planner_retrieve
+      description: Retrieve, update, or delete a specific exit plan.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - planner
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitPlan'
+          description: ''
+    put:
+      operationId: planner_update
+      description: Retrieve, update, or delete a specific exit plan.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - planner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitPlan'
+          description: ''
+    patch:
+      operationId: planner_partial_update
+      description: Retrieve, update, or delete a specific exit plan.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - planner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedExitPlanRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedExitPlanRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedExitPlanRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitPlan'
+          description: ''
+    delete:
+      operationId: planner_destroy
+      description: Retrieve, update, or delete a specific exit plan.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - planner
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/planner/calculate/:
+    post:
+      operationId: planner_calculate_create
+      description: Pure mathematical scenario calculation using exact Decimal arithmetic
+        (no storage).
+      tags:
+      - planner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScenarioRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ScenarioRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ScenarioRequestRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScenarioResponse'
+          description: ''
+  /api/v1/planner/plans/:
+    get:
+      operationId: planner_plans_list
+      description: List user's exit plans or create a new exit plan for an analyzed
+        document.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - planner
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedExitPlanList'
+          description: ''
+    post:
+      operationId: planner_plans_create
+      description: List user's exit plans or create a new exit plan for an analyzed
+        document.
+      tags:
+      - planner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitPlan'
+          description: ''
+  /api/v1/planner/plans/{id}/:
+    get:
+      operationId: planner_plans_retrieve
+      description: Retrieve, update, or delete a specific exit plan.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - planner
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitPlan'
+          description: ''
+    put:
+      operationId: planner_plans_update
+      description: Retrieve, update, or delete a specific exit plan.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - planner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExitPlanRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitPlan'
+          description: ''
+    patch:
+      operationId: planner_plans_partial_update
+      description: Retrieve, update, or delete a specific exit plan.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - planner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedExitPlanRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedExitPlanRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedExitPlanRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitPlan'
+          description: ''
+    delete:
+      operationId: planner_plans_destroy
+      description: Retrieve, update, or delete a specific exit plan.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - planner
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/planner/scenario/:
+    post:
+      operationId: planner_scenario_create
+      description: Pure mathematical scenario calculation using exact Decimal arithmetic
+        (no storage).
+      tags:
+      - planner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScenarioRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ScenarioRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ScenarioRequestRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScenarioResponse'
+          description: ''
+  /api/v1/reports/:
+    get:
+      operationId: reports_list
+      description: List analyzed prospectus reports accessible to the user (own reports
+        + pre-loaded public).
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - reports
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReportListList'
+          description: ''
+  /api/v1/reports/{id}/:
+    get:
+      operationId: reports_retrieve
+      description: Retrieve full structured report.json with disclaimer and citation
+        keys.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reports
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportDetail'
+          description: ''
+  /api/v1/reports/{id}/citations/:
+    get:
+      operationId: reports_citations_retrieve
+      description: Retrieve all metrics, flags, and qualitative themes that cite a
+        specific page number.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+        required: true
+      tags:
+      - reports
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+components:
+  schemas:
+    AcceptConsentRequest:
+      type: object
+      description: Parameters for explicitly recording consent to an updated document
+        version.
+      properties:
+        document_type:
+          $ref: '#/components/schemas/DocumentTypeCd2Enum'
+        version:
+          type: string
+          minLength: 1
+          maxLength: 20
+      required:
+      - document_type
+      - version
+    AnalysisJob:
+      type: object
+      description: Execution status and per-stage progress of a background analysis
+        job.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        document_id:
+          type: string
+          format: uuid
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AnalysisJobStatusEnum'
+          readOnly: true
+        stage_progress:
+          readOnly: true
+          description: 'Status per stage: parse, extract, validate, metrics, flags,
+            llm_review, scorecard, assemble'
+        timings:
+          readOnly: true
+          description: Per-stage latency seconds.
+        error_code:
+          type: string
+          readOnly: true
+          description: Standardized error code (e.g. ERR_PARSE_CORRUPT, ERR_SCHEMA_INVALID).
+        error_message:
+          type: string
+          readOnly: true
+          description: User-safe error explanation (no internal tracebacks).
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - document_id
+      - error_code
+      - error_message
+      - id
+      - stage_progress
+      - status
+      - timings
+      - updated_at
+    AnalysisJobStatusEnum:
+      enum:
+      - queued
+      - running
+      - done
+      - failed
+      - cancelled
+      type: string
+      description: |-
+        * `queued` - Queued
+        * `running` - Running
+        * `done` - Done
+        * `failed` - Failed
+        * `cancelled` - Cancelled
+    CompareRequestRequest:
+      type: object
+      description: Request payload comparing 2 to 3 analyzed prospectuses side-by-side.
+      properties:
+        document_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: Provide exactly 2 or 3 document UUIDs to compare.
+          maxItems: 3
+          minItems: 2
+      required:
+      - document_ids
+    ConsentRecord:
+      type: object
+      description: Read-only representation of a user's consent record.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        document_type:
+          allOf:
+          - $ref: '#/components/schemas/DocumentTypeCd2Enum'
+          readOnly: true
+        version:
+          type: string
+          readOnly: true
+          description: Version string of the legal text accepted (e.g. '1.0.0').
+        accepted_at:
+          type: string
+          format: date-time
+          readOnly: true
+        withdrawn_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          description: Timestamp when optional consent (e.g. marketing) was withdrawn.
+      required:
+      - accepted_at
+      - document_type
+      - id
+      - version
+      - withdrawn_at
+    DocumentDetail:
+      type: object
+      description: Full detail serializer for an offer document.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        original_filename:
+          type: string
+          readOnly: true
+          description: Display title only; not used for filesystem paths.
+        sha256:
+          type: string
+          readOnly: true
+          description: Canonical 64-character SHA-256 digest of raw PDF file.
+        document_type:
+          type: string
+          readOnly: true
+          description: 'Offer document classification: ''DRHP'' or ''RHP''.'
+        company_name:
+          type: string
+          readOnly: true
+          description: Extracted or confirmed legal issuer name.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status16aEnum'
+          readOnly: true
+        visibility:
+          allOf:
+          - $ref: '#/components/schemas/VisibilityEnum'
+          readOnly: true
+        page_count:
+          type: integer
+          readOnly: true
+          nullable: true
+        file_size_bytes:
+          type: integer
+          readOnly: true
+        report_id:
+          type: string
+          nullable: true
+          readOnly: true
+        latest_job_id:
+          type: string
+          nullable: true
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - company_name
+      - created_at
+      - document_type
+      - file_size_bytes
+      - id
+      - latest_job_id
+      - original_filename
+      - page_count
+      - report_id
+      - sha256
+      - status
+      - visibility
+    DocumentList:
+      type: object
+      description: List serializer for documents.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        original_filename:
+          type: string
+          readOnly: true
+          description: Display title only; not used for filesystem paths.
+        sha256:
+          type: string
+          readOnly: true
+          description: Canonical 64-character SHA-256 digest of raw PDF file.
+        document_type:
+          type: string
+          readOnly: true
+          description: 'Offer document classification: ''DRHP'' or ''RHP''.'
+        company_name:
+          type: string
+          readOnly: true
+          description: Extracted or confirmed legal issuer name.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status16aEnum'
+          readOnly: true
+        visibility:
+          allOf:
+          - $ref: '#/components/schemas/VisibilityEnum'
+          readOnly: true
+        page_count:
+          type: integer
+          readOnly: true
+          nullable: true
+        file_size_bytes:
+          type: integer
+          readOnly: true
+        has_analysis:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - company_name
+      - created_at
+      - document_type
+      - file_size_bytes
+      - has_analysis
+      - id
+      - original_filename
+      - page_count
+      - sha256
+      - status
+      - visibility
+    DocumentTypeCd2Enum:
+      enum:
+      - terms
+      - privacy
+      - disclaimer
+      - marketing
+      type: string
+      description: |-
+        * `terms` - Terms of Service
+        * `privacy` - Privacy Policy
+        * `disclaimer` - Statutory Investment Disclaimer
+        * `marketing` - Marketing Communications
+    DocumentUploadDocumentTypeEnum:
+      enum:
+      - DRHP
+      - RHP
+      type: string
+      description: |-
+        * `DRHP` - DRHP
+        * `RHP` - RHP
+    DocumentUploadRequest:
+      type: object
+      description: File upload serializer with rigorous binary signature, size, and
+        page bounds checks.
+      properties:
+        file:
+          type: string
+          format: binary
+        document_type:
+          allOf:
+          - $ref: '#/components/schemas/DocumentUploadDocumentTypeEnum'
+          default: DRHP
+      required:
+      - file
+    ExitPlan:
+      type: object
+      description: Serializer for user exit rule plans.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        document_title:
+          type: string
+          readOnly: true
+        rules:
+          description: User-defined exit conditions, stop loss thresholds, and allocation
+            rules.
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - document_title
+      - id
+      - rules
+      - updated_at
+    ExitPlanRequest:
+      type: object
+      description: Serializer for user exit rule plans.
+      properties:
+        document_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        rules:
+          description: User-defined exit conditions, stop loss thresholds, and allocation
+            rules.
+      required:
+      - document_id
+      - rules
+    LoginRequest:
+      type: object
+      description: Login credential verification.
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - password
+    PaginatedDocumentListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DocumentList'
+    PaginatedExitPlanList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExitPlan'
+    PaginatedReportListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportList'
+    PasswordResetConfirmRequest:
+      type: object
+      description: Reset confirmation with single-use token.
+      properties:
+        uidb64:
+          type: string
+          minLength: 1
+        token:
+          type: string
+          minLength: 1
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - new_password
+      - token
+      - uidb64
+    PasswordResetRequestRequest:
+      type: object
+      description: Email parameter for requesting a password reset.
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+      required:
+      - email
+    PatchedExitPlanRequest:
+      type: object
+      description: Serializer for user exit rule plans.
+      properties:
+        document_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        rules:
+          description: User-defined exit conditions, stop loss thresholds, and allocation
+            rules.
+    RegisterRequest:
+      type: object
+      description: Signup serializer enforcing age gate (18+) and specific legal consents.
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 255
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        confirm_age_18:
+          type: boolean
+        accept_terms:
+          type: boolean
+        accept_privacy:
+          type: boolean
+        accept_disclaimer:
+          type: boolean
+        marketing_consent:
+          type: boolean
+          default: false
+      required:
+      - accept_disclaimer
+      - accept_privacy
+      - accept_terms
+      - confirm_age_18
+      - email
+      - password
+    ReportDetail:
+      type: object
+      description: Detailed view of an analyzed IPO prospectus report with statutory
+        educational disclaimer.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        document_id:
+          type: string
+          format: uuid
+          readOnly: true
+        company_name:
+          type: string
+          readOnly: true
+        document_type:
+          type: string
+          readOnly: true
+        scoring_mode:
+          type: string
+          readOnly: true
+        schema_version:
+          type: string
+          readOnly: true
+        rules_version:
+          type: string
+          readOnly: true
+        disclaimer_key:
+          type: string
+          readOnly: true
+        statutory_disclaimer:
+          type: string
+          readOnly: true
+        data:
+          readOnly: true
+          description: Full structured report.json containing document metadata, validation,
+            metrics, flags, and scorecard.
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - company_name
+      - created_at
+      - data
+      - disclaimer_key
+      - document_id
+      - document_type
+      - id
+      - rules_version
+      - schema_version
+      - scoring_mode
+      - statutory_disclaimer
+    ReportList:
+      type: object
+      description: Lightweight summary for listing analyzed IPO reports.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        document_id:
+          type: string
+          format: uuid
+          readOnly: true
+        company_name:
+          type: string
+          readOnly: true
+        document_type:
+          type: string
+          readOnly: true
+        scoring_mode:
+          type: string
+          readOnly: true
+        flags_summary:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        valuation_summary:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - company_name
+      - created_at
+      - document_id
+      - document_type
+      - flags_summary
+      - id
+      - scoring_mode
+      - valuation_summary
+    RequiredDocumentItem:
+      type: object
+      description: Metadata and draft text for a statutory or policy document.
+      properties:
+        document_type:
+          type: string
+        title:
+          type: string
+        version:
+          type: string
+        is_required:
+          type: boolean
+        content:
+          type: string
+      required:
+      - content
+      - document_type
+      - is_required
+      - title
+      - version
+    RoleEnum:
+      enum:
+      - visitor
+      - user
+      - admin
+      type: string
+      description: |-
+        * `visitor` - Visitor
+        * `user` - User
+        * `admin` - Admin
+    ScenarioRequestRequest:
+      type: object
+      description: Input parameters for mathematical scenario calculation.
+      properties:
+        issue_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        allotted_shares:
+          type: integer
+          minimum: 1
+        hypothetical_listing_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        estimated_transaction_cost_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          default: '0.25'
+      required:
+      - allotted_shares
+      - hypothetical_listing_price
+      - issue_price
+    ScenarioResponse:
+      type: object
+      description: Output calculations for hypothetical listing scenario.
+      properties:
+        total_investment_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        hypothetical_gross_proceeds_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        estimated_transaction_costs_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        hypothetical_net_profit_or_loss_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        hypothetical_gain_or_loss_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        disclaimer:
+          type: string
+      required:
+      - disclaimer
+      - estimated_transaction_costs_inr
+      - hypothetical_gain_or_loss_percent
+      - hypothetical_gross_proceeds_inr
+      - hypothetical_net_profit_or_loss_inr
+      - total_investment_inr
+    ScoringModeEnum:
+      enum:
+      - facts_only
+      - full
+      type: string
+      description: |-
+        * `facts_only` - Facts Only (Default)
+        * `full` - Full Evaluation
+    StartAnalysisRequest:
+      type: object
+      description: Parameters for initiating a background analysis run.
+      properties:
+        scoring_mode:
+          allOf:
+          - $ref: '#/components/schemas/ScoringModeEnum'
+          default: facts_only
+    Status16aEnum:
+      enum:
+      - pending_scan
+      - clean
+      - quarantined
+      - ready
+      - failed
+      type: string
+      description: |-
+        * `pending_scan` - Pending Malware Scan
+        * `clean` - Clean
+        * `quarantined` - Quarantined
+        * `ready` - Ready for Analysis
+        * `failed` - Processing Failed
+    UserProfile:
+      type: object
+      description: User profile detail representation.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+        is_verified:
+          type: boolean
+          readOnly: true
+          description: Designates whether the user has verified their email address.
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - id
+      - is_verified
+      - role
+    VerifyEmailRequest:
+      type: object
+      description: Email verification token parameters.
+      properties:
+        uidb64:
+          type: string
+          minLength: 1
+        token:
+          type: string
+          minLength: 1
+      required:
+      - token
+      - uidb64
+    VisibilityEnum:
+      enum:
+      - private
+      - public
+      type: string
+      description: |-
+        * `private` - Private (Owner Only)
+        * `public` - Public (Pre-loaded / Visible to all users)
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"

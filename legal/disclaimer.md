@@ -1,0 +1,3 @@
+# DRAFT - NEEDS LAWYER REVIEW
+
+> This report is generated with AI-assisted software from publicly available offer documents. It is provided for information and education only. It is not investment advice, a research recommendation, or an offer or solicitation to buy or sell any security. We do not tell you whether to apply for or sell any IPO. Information may contain errors or may change after the report was created; verify against the official offer document and consult a SEBI-registered professional before making decisions. Investments in securities are subject to market risk, and you may lose money. Past performance does not guarantee future results.

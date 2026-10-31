@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ipo_postgres
+    environment:
+      POSTGRES_DB: ipo_analyzer
+      POSTGRES_USER: ipo_user
+      POSTGRES_PASSWORD: ipo_password_dev_only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipo_user -d ipo_analyzer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: ipo_redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: ipo_backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app/backend
+      - ./pipeline:/app/pipeline
+      - ./config:/app/config
+      - ./data:/app/data
+      - ./legal:/app/legal
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.dev
+      - DATABASE_URL=postgres://ipo_user:ipo_password_dev_only@postgres:5432/ipo_analyzer
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - SECRET_KEY=dev_insecure_secret_key_for_docker_compose_only
+      - ALLOWED_HOSTS=localhost,127.0.0.1,backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: ipo_worker
+    command: celery -A config.celery worker -l info -Q parse,llm,light
+    volumes:
+      - ./backend:/app/backend
+      - ./pipeline:/app/pipeline
+      - ./config:/app/config
+      - ./data:/app/data
+      - ./legal:/app/legal
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.dev
+      - DATABASE_URL=postgres://ipo_user:ipo_password_dev_only@postgres:5432/ipo_analyzer
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - SECRET_KEY=dev_insecure_secret_key_for_docker_compose_only
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
