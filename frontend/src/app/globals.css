@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surface and Background Tokens (PROVISIONAL / NEEDS HUMAN DECISION) */
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --surface-muted: #e2e8f0;
+
+  /* Text Hierarchy Tokens */
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+
+  /* Border Tokens */
+  --border-main: #e2e8f0;
+  --border-subtle: #cbd5e1;
+
+  /* Primary Brand Action (Calm Slate-Navy) */
+  --primary: #0f172a;
+  --primary-hover: #1e293b;
+  --primary-foreground: #ffffff;
+
+  /* Neutral Accent */
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+
+  /* Concern & Severity Tokens (Paired always with icons and labels) */
+  /* Lower Concern / Positive / Factual */
+  --concern-low: #0f766e;
+  --concern-low-surface: #f0fdfa;
+  --concern-low-border: #99f6e4;
+  --concern-low-text: #115e59;
+
+  /* Moderate Concern / Warning */
+  --concern-mod: #b45309;
+  --concern-mod-surface: #fffbeb;
+  --concern-mod-border: #fde68a;
+  --concern-mod-text: #92400e;
+
+  /* Higher Concern / Flag / Error */
+  --concern-high: #b91c1c;
+  --concern-high-surface: #fef2f2;
+  --concern-high-border: #fecaca;
+  --concern-high-text: #991b1b;
+
+  /* Neutral / Informational / Fact */
+  --concern-neutral: #334155;
+  --concern-neutral-surface: #f8fafc;
+  --concern-neutral-border: #e2e8f0;
+  --concern-neutral-text: #1e293b;
+
+  /* Radius Tokens */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+/* Base Body Styles */
+body {
+  color: var(--text-main);
+  background: var(--background);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular Numerals for Financial Figures */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Focus Visible Rings for Keyboard Accessibility */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

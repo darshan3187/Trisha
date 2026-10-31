@@ -43,6 +43,9 @@ def main() -> int:
         "config",
         "data",
         "node_modules",
+        ".next",
+        "package-lock.json",
+        "poetry.lock",
         # Files that define or intentionally test forbidden terms
         "wording_guard.py",
         "test_wording_guard.py",
