@@ -1,0 +1,67 @@
+# Forbidden Terms and Advisory Wording Guard Configuration
+# Regulated financial entities in India (under SEBI regulations) must avoid dispensing
+# unlicensed investment advice, recommendations, price targets, or return guarantees.
+# This list is used by the automated compliance guard to sanitize all generated text.
+# Status: NEEDS HUMAN REVIEW by Legal Counsel & Compliance Officer
+
+replacement_placeholder: "[Text removed: advisory wording blocked by regulatory compliance guard]"
+
+# Exact whole-word terms (matched with word boundaries \b, case-insensitive)
+forbidden_words:
+  - "buy"
+  - "sell"
+  - "apply"
+  - "subscribe"
+  - "avoid"
+  - "multibagger"
+  - "guaranteed"
+  - "sure-shot"
+  - "sureshot"
+
+# Multi-word advisory phrases and return claims
+forbidden_phrases:
+  - "best ipo"
+  - "top pick"
+  - "target price"
+  - "price target"
+  - "must invest"
+  - "should invest"
+  - "must buy"
+  - "must apply"
+  - "must avoid"
+  - "strongly recommend"
+  - "safe bet"
+  - "listing gain guaranteed"
+  - "guaranteed return"
+  - "guaranteed profit"
+  - "double return"
+  - "paisa double"
+  - "pakka apply"
+  - "mat lagao"
+  - "zaroor lagao"
+  - "bumper listing"
+
+# Allowed exception patterns / whitelist phrases to prevent false-positive blocking
+# For instance, offer documents frequently use "applicable", "selling shareholders",
+# "promoter holding", statutory disclaimers, or technical code phrases.
+allowed_whitelist_patterns:
+  - '(?i)\bnot applicable\b'
+  - '(?i)\bapplicable\b'
+  - '(?i)\bapplicability\b'
+  - '(?i)\bselling shareholder[s]?\b'
+  - '(?i)\bpromoter holding[s]?\b'
+  - '(?i)\bshareholding\b'
+  - '(?i)\bholding company\b'
+  - '(?i)\bpre-issue holding\b'
+  - '(?i)\bpost-issue holding\b'
+  - '(?i)\bsupplier[s]?\b'
+  - '(?i)\bbuyer[s]?\b'
+  - '(?i)\bresell[er]*\b'
+  # Statutory regulatory disclaimers
+  - '(?i)\bsolicitation\s+to\s+buy\s+or\s+sell\b'
+  - '(?i)\bapply\s+for\s+or\s+sell\b'
+  - '(?i)\bwithout\s+buy/sell\b'
+  - '(?i)\b(?:never|not)\s+(?:tell|use|give|recommend)\s+.*?(?:buy|sell|apply|avoid|subscribe)\b'
+  # Technical non-financial code comments
+  - '(?i)\bto\s+avoid\s+(?:rate|rpm|limit|precision|error|warning|issue|duplication|collision|artifacts|overhead)\b'
+  - '(?i)\bavoid\s+dispensing\b'

@@ -43,6 +43,10 @@ class MetricResult(BaseModel):
         default=None, description="Explanatory caveat or omission reason"
     )
 
+    @property
+    def inputs(self) -> list[MetricInput]:
+        return self.inputs_used
+
 
 class ValuationMetrics(BaseModel):
     """Valuation multiples at issue price (RHP only or user-specified price)."""
@@ -88,6 +92,18 @@ class IssueStructureMetrics(BaseModel):
     ofs_share_percent: MetricResult
     gcp_share_percent: MetricResult
     category_shares: list[ObjectCategoryShare] = Field(default_factory=list)
+
+    @property
+    def offer_for_sale_share(self) -> MetricResult:
+        return self.ofs_share_percent
+
+    @property
+    def fresh_issue_share(self) -> MetricResult:
+        return self.fresh_issue_share_percent
+
+    @property
+    def general_corporate_purposes_share(self) -> MetricResult:
+        return self.gcp_share_percent
 
 
 class PeerSummaryStat(BaseModel):

@@ -172,7 +172,7 @@ def parse_to_decimal(value: int | float | str | Decimal) -> Decimal:
     if isinstance(value, int):
         return Decimal(value)
     if isinstance(value, float):
-        # Convert via string representation to avoid IEEE 754 precision artifacts
+        # Convert via string representation to prevent IEEE 754 precision artifacts
         return Decimal(str(value))
     if isinstance(value, str):
         cleaned = clean_numeric_str(value)

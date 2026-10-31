@@ -1,0 +1,89 @@
+# Risk Rules Configuration for IPO Analyzer
+# All thresholds in this file are PROVISIONAL and subject to review.
+# None of these thresholds are presented as industry standards; they represent
+# internal heuristics designed by the product team for informational risk screening.
+
+rules_version: "1.0.0"
+
+# R-01: High Offer for Sale (OFS) share of total issue size
+# Rationale: Higher OFS indicates existing shareholders are cashing out rather than
+# raising capital for company growth.
+# Approver required: Investment Research Team
+r01_ofs_share:
+  attention_threshold: 0.50       # >= 50% OFS triggers attention (PROVISIONAL)
+  high_attention_threshold: 0.80  # >= 80% OFS triggers high attention (PROVISIONAL)
+
+# R-02: Proceeds allocated to General Corporate Purposes (GCP)
+# Rationale: SEBI limits GCP to 25% of fresh issue proceeds; high GCP indicates unspecific fund utilization.
+# Approver required: Compliance Officer
+r02_gcp_share:
+  attention_threshold: 0.20       # >= 20% of fresh issue triggers attention (PROVISIONAL)
+  high_attention_threshold: 0.25  # >= 25% of fresh issue triggers high attention (PROVISIONAL)
+
+# R-03: Negative Operating Cash Flow (CFO)
+# Rationale: Negative operating cash flow over multiple years signals core operational burn.
+# Approver required: Investment Research Team
+r03_cash_flow:
+  min_positive_years_required: 1 # Flag if negative in any reported fiscal year (PROVISIONAL)
+  consecutive_negative_high_attention: 2 # 2+ consecutive negative years triggers high attention (PROVISIONAL)
+
+# R-04: Profit After Tax (PAT) negative or declining
+# Rationale: Operating losses or declining bottom line indicates deteriorating earnings quality.
+# Approver required: Investment Research Team
+r04_pat_health:
+  flag_latest_year_loss: true     # Latest year PAT <= 0 triggers high attention (PROVISIONAL)
+  flag_consecutive_declines: true # 2 consecutive years of PAT drops triggers attention (PROVISIONAL)
+
+# R-05: Debt relative to Net Worth (D/E)
+# Rationale: High leverage increases financial risk and solvency pressure.
+# Approver required: Investment Research Team
+r05_debt_to_equity:
+  attention_threshold: 1.5        # D/E > 1.5x triggers attention (PROVISIONAL)
+  high_attention_threshold: 3.0   # D/E > 3.0x triggers high attention (PROVISIONAL)
+
+# R-06: Promoter Share Pledge
+# Rationale: Pledged promoter shares carry forced-liquidation risks in market downturns.
+# Approver required: Investment Research Team
+r06_promoter_pledge:
+  attention_threshold: 0.01       # Any pledge > 0% triggers attention (PROVISIONAL)
+  high_attention_threshold: 0.20  # Pledge > 20% triggers high attention (PROVISIONAL)
+
+# R-07: Customer or Supplier Concentration
+# Rationale: Heavy dependency on top customers or single suppliers exposes revenue stability.
+# Only raised if explicitly stated with quantified percentages in extracted data.
+# Approver required: Investment Research Team
+r07_concentration:
+  single_customer_attention_threshold: 0.30  # Single customer > 30% revenue (PROVISIONAL)
+  top_5_customers_attention_threshold: 0.60  # Top 5 customers > 60% revenue (PROVISIONAL)
+
+# R-08: Related Party Transactions (RPT) relative to revenue
+# Rationale: High RPT volume indicates conflict-of-interest and governance risks.
+# Approver required: Compliance Officer
+r08_rpt_share:
+  attention_threshold: 0.15       # RPT > 15% of annual revenue triggers attention (PROVISIONAL)
+  high_attention_threshold: 0.30  # RPT > 30% of annual revenue triggers high attention (PROVISIONAL)
+
+# R-09: Litigation claim amount relative to Net Worth
+# Rationale: Material outstanding claims could impair shareholder net worth if ruled adversely.
+# Approver required: Legal Counsel
+r09_litigation:
+  attention_threshold: 0.10       # Aggregate claims > 10% net worth triggers attention (PROVISIONAL)
+  high_attention_threshold: 0.25  # Aggregate claims > 25% net worth triggers high attention (PROVISIONAL)
+
+# R-10: Sharp YoY fluctuations in operational metrics
+# Rationale: Volatility > 100% in Revenue, Debt, or PAT signals unpredictable operational trajectory.
+# Approver required: Investment Research Team
+r10_sharp_changes:
+  yoy_change_threshold: 1.0       # > 100% YoY increase or decrease triggers attention (PROVISIONAL)
+
+# R-11: Carry forward validation data-quality warnings
+# Rationale: Balance sheet discrepancies or ambiguous citations must remain transparent.
+# Approver required: Engineering Lead
+r11_validation_carryover:
+  enabled: true
+
+# R-12: Missing data reporting contract
+# Rationale: Transparently list when data was absent rather than silently omitting or assuming zero.
+# Approver required: Product Lead
+r12_missing_data:
+  emit_info_for_missing_checks: true

@@ -181,6 +181,9 @@ class ExtractionOutput(BaseModel):
 
     document_id: str = Field(..., description="SHA-256 hash of the source PDF")
     schema_version: str = Field(default=SCHEMA_VERSION)
+    document_type: str = Field(
+        default="DRHP", description="Document type: 'RHP' or 'DRHP'"
+    )
     company_basics: CompanyBasics = Field(default_factory=CompanyBasics)
     issue_details: IssueDetails = Field(default_factory=IssueDetails)
     promoters_and_shareholders: PromotersAndShareholders = Field(

@@ -1,0 +1,77 @@
+# Scoring Rules Configuration for IPO Analyzer
+# All criteria, thresholds, and modes in this file are PROVISIONAL and subject to review.
+# Per docs/Legal_Compliance.md, composite scoring may be interpreted as regulated
+# investment research under SEBI (Research Analysts) Regulations, 2014.
+# Therefore, SCORING_MODE defaults to 'facts_only' pending a formal legal opinion.
+
+rules_version: "1.0.0"
+
+# Operational Mode for the Scoring Layer:
+# - 'facts_only': Factor bands and summary lines are suppressed. Only factual metrics,
+#                 flags, and source evidence are displayed. (DEFAULT / RECOMMENDED)
+# - 'full': Factor concern bands and a neutral descriptive summary line are computed.
+# Approver required: Legal Counsel & Compliance Officer
+scoring_mode: "facts_only"
+
+# Neutral Concern Bands:
+# 'lower_concern': Data indicates relatively low risk or favorable attributes against defined criteria.
+# 'moderate_concern': Data indicates intermediate or balanced attributes against defined criteria.
+# 'higher_concern': Data indicates elevated risk or unfavorable attributes against defined criteria.
+# 'not_enough_data': Required data is missing or incomplete (e.g., DRHP with no pricing).
+bands:
+  - "lower_concern"
+  - "moderate_concern"
+  - "higher_concern"
+  - "not_enough_data"
+
+# Factor 1: Valuation
+# Evaluates issue pricing multiples relative to available peer data and restated metrics.
+# If DRHP without price band, band MUST be 'not_enough_data'.
+valuation:
+  name: "Valuation Assessment"
+  pe_peer_premium_higher_concern: 1.30   # P/E > 130% of peer median is higher_concern (PROVISIONAL)
+  pe_peer_discount_lower_concern: 0.90   # P/E <= 90% of peer median is lower_concern (PROVISIONAL)
+  pb_absolute_higher_concern: 8.0        # P/B > 8.0x without peer data is higher_concern (PROVISIONAL)
+  pb_absolute_lower_concern: 3.0         # P/B <= 3.0x without peer data is lower_concern (PROVISIONAL)
+
+# Factor 2: Financial Health
+# Evaluates capital structure leverage, bottom-line profitability, and cash flow stability.
+financial_health:
+  name: "Financial Health & Profitability"
+  debt_to_equity_lower_concern: 1.0      # D/E <= 1.0x (PROVISIONAL)
+  debt_to_equity_higher_concern: 2.5     # D/E > 2.5x (PROVISIONAL)
+  roe_lower_concern: 15.0                # ROE >= 15% (PROVISIONAL)
+  roe_higher_concern: 5.0                # ROE < 5% or negative (PROVISIONAL)
+  net_profit_margin_lower_concern: 10.0  # NPM >= 10% (PROVISIONAL)
+  net_profit_margin_higher_concern: 0.0  # NPM <= 0% (Operating Loss) (PROVISIONAL)
+
+# Factor 3: Use of Funds
+# Evaluates alignment of proceeds between productive capital deployment vs unspecific allocations.
+use_of_funds:
+  name: "Use of Funds & Growth Investment"
+  fresh_issue_share_lower_concern: 0.70  # Fresh issue >= 70% of total (PROVISIONAL)
+  fresh_issue_share_higher_concern: 0.30 # Fresh issue < 30% of total (PROVISIONAL)
+  gcp_share_higher_concern: 0.20         # GCP > 20% of fresh issue (PROVISIONAL)
+
+# Factor 4: Risk Flags
+# Aggregates the volume and severity of rule-based red flags (R-01 to R-11).
+risk_flags:
+  name: "Operational & Governance Risk Flags"
+  max_high_attention_lower_concern: 0    # 0 high_attention flags (PROVISIONAL)
+  max_attention_lower_concern: 2         # <= 2 attention flags (PROVISIONAL)
+  min_high_attention_higher_concern: 2   # >= 2 high_attention flags triggers higher_concern (PROVISIONAL)
+  min_total_flags_higher_concern: 5      # >= 5 total flags triggers higher_concern (PROVISIONAL)
+
+# Factor 5: Issue Structure
+# Evaluates post-issue promoter commitment and existing shareholder retention.
+issue_structure:
+  name: "Issue Structure & Promoter Retention"
+  promoter_post_lower_concern: 0.50      # Promoter holds >= 50% post-issue (PROVISIONAL)
+  promoter_post_higher_concern: 0.26     # Promoter holds < 26% (loss of special resolution negative control) (PROVISIONAL)
+  ofs_share_higher_concern: 0.75         # OFS > 75% of total issue (PROVISIONAL)
+
+# Overall Summary Line (Descriptive Only, Zero Verdicts):
+# Format: "{n} of 5 factors have sufficient data; {h} show higher concern, {m} show moderate concern, {l} show lower concern."
+summary_line:
+  enabled_in_full_mode: true
+  forbidden_single_number_verdict: true

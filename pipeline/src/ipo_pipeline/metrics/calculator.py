@@ -670,6 +670,8 @@ class MetricsCalculator:
             peer_comparison=peer_metrics,
         )
 
+    calculate = calculate_all
+
     def save(self, output: MetricsOutput, output_dir: Path) -> Path:
         """Persist computed metrics to data/extracted/<doc_id>/metrics.json."""
         target_dir = output_dir / output.document_id
