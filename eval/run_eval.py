@@ -5,19 +5,20 @@ Never modifies answer keys or extraction outputs.
 """
 
 import argparse
+import contextlib
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
-import yaml
 
+import yaml
 from ipo_pipeline.evaluation.comparator import (
     DocumentEvalReport,
     EvaluationReport,
     evaluate_document,
 )
-from ipo_pipeline.extraction.schema import ExtractionOutput, SCHEMA_VERSION
+from ipo_pipeline.extraction.schema import SCHEMA_VERSION, ExtractionOutput
 
 
 def parse_args() -> argparse.Namespace:
@@ -67,7 +68,7 @@ def load_answer_keys(keys_dir: Path) -> list[tuple[Path, dict[str, Any]]]:
                 data = yaml.safe_load(f)
                 if isinstance(data, dict):
                     answer_keys.append((file_path, data))
-        except Exception as e:
+        except (yaml.YAMLError, OSError) as e:
             print(f"[WARNING] Could not parse answer key {file_path}: {e}")
 
     return answer_keys
@@ -80,7 +81,7 @@ def load_extraction(doc_id: str, extracted_dir: Path) -> ExtractionOutput | None
         try:
             with open(expected_path, "r", encoding="utf-8") as f:
                 return ExtractionOutput.model_validate_json(f.read())
-        except Exception as e:
+        except (ValueError, OSError) as e:
             print(f"[WARNING] Could not parse extraction file {expected_path}: {e}")
     return None
 
@@ -100,19 +101,19 @@ def get_ledger_totals(ledger_path: Path) -> dict[str, Any]:
     out_tokens = 0
     cost = 0.0
 
-    try:
-        with open(ledger_path, "r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                data = json.loads(line)
-                total_calls += 1
-                in_tokens += int(data.get("input_tokens", 0))
-                out_tokens += int(data.get("output_tokens", 0))
-                cost += float(data.get("estimated_cost_usd", 0.0))
-    except Exception:
-        pass
+    with (
+        contextlib.suppress(OSError, json.JSONDecodeError, ValueError),
+        open(ledger_path, "r", encoding="utf-8") as f,
+    ):
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            data = json.loads(line)
+            total_calls += 1
+            in_tokens += int(data.get("input_tokens", 0))
+            out_tokens += int(data.get("output_tokens", 0))
+            cost += float(data.get("estimated_cost_usd", 0.0))
 
     return {
         "total_calls": total_calls,
@@ -262,7 +263,7 @@ def main() -> int:
 
     # Write output files
     args.reports_dir.mkdir(parents=True, exist_ok=True)
-    timestamp_slug = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    timestamp_slug = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
     md_file = args.reports_dir / f"eval_{timestamp_slug}.md"
     json_file = args.reports_dir / f"eval_{timestamp_slug}.json"
 
