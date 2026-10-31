@@ -1,0 +1,492 @@
+{
+  "document_id": "72480c2e249eb8da19a23283ecc6dec74627ed3caa2f8c370684acf9a59a1b6d",
+  "schema_version": "1.0.0",
+  "formula_version": "1.0.0",
+  "valuation": {
+    "pe_ratio_diluted": {
+      "metric_id": "M-PE-DILUTED",
+      "name": "Price-to-Earnings (Diluted EPS)",
+      "value": null,
+      "unit": "x",
+      "formula_id": "F-PE-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "issue_price",
+          "raw_value": "₹[●] to ₹[●]",
+          "normalized_value": null,
+          "unit": "INR",
+          "page": 522
+        },
+        {
+          "field_name": "diluted_eps",
+          "raw_value": 33.59,
+          "normalized_value": "33.59",
+          "unit": "INR",
+          "page": 76
+        }
+      ],
+      "warnings": [],
+      "note": "Price not available (DRHP or unstated price band)."
+    },
+    "pe_ratio_basic": {
+      "metric_id": "M-PE-BASIC",
+      "name": "Price-to-Earnings (Basic EPS)",
+      "value": null,
+      "unit": "x",
+      "formula_id": "F-PE-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "issue_price",
+          "raw_value": "₹[●] to ₹[●]",
+          "normalized_value": null,
+          "unit": "INR",
+          "page": 522
+        },
+        {
+          "field_name": "basic_eps",
+          "raw_value": 33.63,
+          "normalized_value": "33.63",
+          "unit": "INR",
+          "page": 76
+        }
+      ],
+      "warnings": [],
+      "note": "Price not available (DRHP or unstated price band)."
+    },
+    "pb_ratio_stated_nav": {
+      "metric_id": "M-PB-STATED",
+      "name": "Price-to-Book (Stated NAV)",
+      "value": null,
+      "unit": "x",
+      "formula_id": "F-PB-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "issue_price",
+          "raw_value": "₹[●] to ₹[●]",
+          "normalized_value": null,
+          "unit": "INR",
+          "page": 522
+        },
+        {
+          "field_name": "stated_nav_per_share",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": "INR",
+          "page": null
+        }
+      ],
+      "warnings": [],
+      "note": "Price not available (DRHP or unstated price band)."
+    },
+    "pb_ratio_computed_nav": {
+      "metric_id": "M-PB-COMPUTED",
+      "name": "Price-to-Book (Computed NAV)",
+      "value": null,
+      "unit": "x",
+      "formula_id": "F-PB-02",
+      "formula_version": "1.0.0",
+      "inputs_used": [],
+      "warnings": [],
+      "note": "Computed NAV requires separate pre-issue share count and net worth."
+    },
+    "implied_market_cap": {
+      "metric_id": "M-VAL-MCAP",
+      "name": "Implied Market Capitalization at Issue Price",
+      "value": null,
+      "unit": "INR",
+      "formula_id": "F-MCAP-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "issue_price",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": "INR",
+          "page": 522
+        },
+        {
+          "field_name": "total_post_issue_shares",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": "shares",
+          "page": null
+        }
+      ],
+      "warnings": [],
+      "note": "Requires both issue price and total post-issue shares."
+    }
+  },
+  "financial_health": {
+    "debt_to_equity": {
+      "metric_id": "M-DE-RATIO",
+      "name": "Debt-to-Equity Ratio",
+      "value": null,
+      "unit": "x",
+      "formula_id": "F-DE-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "total_borrowings",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": "INR",
+          "page": null
+        },
+        {
+          "field_name": "net_worth",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": "INR",
+          "page": null
+        }
+      ],
+      "warnings": [],
+      "note": "Total borrowings or net worth not available."
+    },
+    "return_on_equity_average": {
+      "metric_id": "M-ROE-AVG",
+      "name": "Return on Equity (Average Net Worth)",
+      "value": null,
+      "unit": "%",
+      "formula_id": "F-ROE-AVG",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "profit_after_tax",
+          "raw_value": "300527000000.0",
+          "normalized_value": "300527000000.0",
+          "unit": "INR",
+          "page": 76
+        },
+        {
+          "field_name": "net_worth_closing",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": "INR",
+          "page": null
+        }
+      ],
+      "warnings": [],
+      "note": "Previous year net worth not available to compute 2-year average."
+    },
+    "return_on_equity_closing": {
+      "metric_id": "M-ROE-CLOSING",
+      "name": "Return on Equity (Closing Net Worth)",
+      "value": null,
+      "unit": "%",
+      "formula_id": "F-ROE-CLOSING",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "profit_after_tax",
+          "raw_value": "300527000000.0",
+          "normalized_value": "300527000000.0",
+          "unit": "INR",
+          "page": 76
+        },
+        {
+          "field_name": "net_worth_closing",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": "INR",
+          "page": null
+        }
+      ],
+      "warnings": [],
+      "note": "PAT or closing net worth missing."
+    },
+    "stated_ronw": {
+      "metric_id": "M-RONW-STATED",
+      "name": "Stated Return on Net Worth (RoNW)",
+      "value": null,
+      "unit": "%",
+      "formula_id": "F-RONW-STATED",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "ronw",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": "%",
+          "page": null
+        }
+      ],
+      "warnings": [],
+      "note": "Stated directly in offer document."
+    },
+    "net_profit_margin": {
+      "metric_id": "M-NPM",
+      "name": "Net Profit Margin",
+      "value": "20.46",
+      "unit": "%",
+      "formula_id": "F-NPM-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "profit_after_tax",
+          "raw_value": "300527000000.0",
+          "normalized_value": "300527000000.0",
+          "unit": "INR",
+          "page": 76
+        },
+        {
+          "field_name": "revenue_from_operations",
+          "raw_value": "1468853000000.0",
+          "normalized_value": "1468853000000.0",
+          "unit": "INR",
+          "page": 76
+        }
+      ],
+      "warnings": [],
+      "note": null
+    },
+    "revenue_growth_yoy": {
+      "metric_id": "M-REV-YOY",
+      "name": "Revenue YoY Growth",
+      "value": "14.56",
+      "unit": "%",
+      "formula_id": "F-YOY-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "Revenue_current",
+          "raw_value": "1468853000000.0",
+          "normalized_value": "1468853000000.0",
+          "unit": "INR",
+          "page": 76
+        },
+        {
+          "field_name": "Revenue_previous",
+          "raw_value": "1282184000000.0",
+          "normalized_value": "1282184000000.0",
+          "unit": "INR",
+          "page": 76
+        }
+      ],
+      "warnings": [],
+      "note": null
+    },
+    "revenue_cagr_3yr": {
+      "metric_id": "M-REV-CAGR",
+      "name": "Revenue CAGR (3 Periods / 2 Years)",
+      "value": "15.79",
+      "unit": "%",
+      "formula_id": "F-CAGR-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "Revenue_start",
+          "raw_value": "1095581000000.0",
+          "normalized_value": "1095581000000.0",
+          "unit": "INR",
+          "page": 76
+        },
+        {
+          "field_name": "Revenue_end",
+          "raw_value": "1468853000000.0",
+          "normalized_value": "1468853000000.0",
+          "unit": "INR",
+          "page": 76
+        }
+      ],
+      "warnings": [],
+      "note": null
+    },
+    "pat_growth_yoy": {
+      "metric_id": "M-PAT-YOY",
+      "name": "PAT YoY Growth",
+      "value": "15.05",
+      "unit": "%",
+      "formula_id": "F-YOY-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "PAT_current",
+          "raw_value": "300527000000.0",
+          "normalized_value": "300527000000.0",
+          "unit": "INR",
+          "page": 76
+        },
+        {
+          "field_name": "PAT_previous",
+          "raw_value": "261203000000.0",
+          "normalized_value": "261203000000.0",
+          "unit": "INR",
+          "page": 76
+        }
+      ],
+      "warnings": [],
+      "note": null
+    },
+    "pat_cagr_3yr": {
+      "metric_id": "M-PAT-CAGR",
+      "name": "PAT CAGR (3 Periods / 2 Years)",
+      "value": "18.41",
+      "unit": "%",
+      "formula_id": "F-CAGR-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "PAT_start",
+          "raw_value": "214340000000.0",
+          "normalized_value": "214340000000.0",
+          "unit": "INR",
+          "page": 76
+        },
+        {
+          "field_name": "PAT_end",
+          "raw_value": "300527000000.0",
+          "normalized_value": "300527000000.0",
+          "unit": "INR",
+          "page": 76
+        }
+      ],
+      "warnings": [],
+      "note": null
+    },
+    "operating_cash_flow_flags": {
+      "FY2026": "positive",
+      "FY2025": "positive",
+      "FY2024": "positive"
+    }
+  },
+  "issue_structure": {
+    "fresh_issue_share_percent": {
+      "metric_id": "M-SHARE-FRESH",
+      "name": "Fresh Issue Share of Total Issue",
+      "value": null,
+      "unit": "%",
+      "formula_id": "F-SHARE-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "portion_value",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": null,
+          "page": 1
+        },
+        {
+          "field_name": "total_value",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": null,
+          "page": 3
+        }
+      ],
+      "warnings": [],
+      "note": "Portion or total value missing."
+    },
+    "ofs_share_percent": {
+      "metric_id": "M-SHARE-OFS",
+      "name": "Offer for Sale (OFS) Share of Total Issue",
+      "value": null,
+      "unit": "%",
+      "formula_id": "F-SHARE-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "portion_value",
+          "raw_value": "0",
+          "normalized_value": "0",
+          "unit": null,
+          "page": 1
+        },
+        {
+          "field_name": "total_value",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": null,
+          "page": 3
+        }
+      ],
+      "warnings": [],
+      "note": "Portion or total value missing."
+    },
+    "gcp_share_percent": {
+      "metric_id": "M-SHARE-GCP",
+      "name": "General Corporate Purposes (GCP) Share of Issue Proceeds",
+      "value": null,
+      "unit": "%",
+      "formula_id": "F-SHARE-01",
+      "formula_version": "1.0.0",
+      "inputs_used": [
+        {
+          "field_name": "portion_value",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": null,
+          "page": null
+        },
+        {
+          "field_name": "total_value",
+          "raw_value": null,
+          "normalized_value": null,
+          "unit": null,
+          "page": 1
+        }
+      ],
+      "warnings": [],
+      "note": "Portion or total value missing."
+    },
+    "category_shares": [
+      {
+        "category": "Prepayment, in full or in part, of certain outstanding borrowings availed by the Material Subsidiary, RJIL",
+        "amount_inr": "275000000000.0",
+        "share_percent": null,
+        "page": 116
+      },
+      {
+        "category": "General corporate purposes",
+        "amount_inr": null,
+        "share_percent": null,
+        "page": 116
+      }
+    ]
+  },
+  "peer_comparison": {
+    "pe_summary": {
+      "ratio_name": "Peer P/E",
+      "median": "22.35",
+      "min_value": "3.99",
+      "max_value": "40.71",
+      "valid_peers_count": 2,
+      "missing_peers_count": 0
+    },
+    "pb_summary": {
+      "ratio_name": "Peer P/B",
+      "median": null,
+      "min_value": null,
+      "max_value": null,
+      "valid_peers_count": 0,
+      "missing_peers_count": 2
+    },
+    "roe_summary": {
+      "ratio_name": "Peer ROE",
+      "median": "20.32",
+      "min_value": "20.32",
+      "max_value": "20.32",
+      "valid_peers_count": 1,
+      "missing_peers_count": 1
+    },
+    "raw_peers": [
+      {
+        "peer_name": "Bharti Airtel Limited",
+        "pe_ratio": 40.71,
+        "pb_ratio": null,
+        "roe_percent": 20.32,
+        "page": 130
+      },
+      {
+        "peer_name": "Vodafone Idea Limited",
+        "pe_ratio": 3.99,
+        "pb_ratio": null,
+        "roe_percent": null,
+        "page": 130
+      }
+    ]
+  }
+}
