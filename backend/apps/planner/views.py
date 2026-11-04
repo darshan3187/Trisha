@@ -44,7 +44,7 @@ class ExitPlanDetailView(generics.RetrieveUpdateDestroyAPIView):
 class ScenarioCalculationView(APIView):
     """Pure mathematical scenario calculation using exact Decimal arithmetic (no storage)."""
 
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.AllowAny]
 
     def post(self, request):
         serializer = ScenarioRequestSerializer(data=request.data)

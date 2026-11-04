@@ -3,7 +3,7 @@
 import logging
 
 from django.conf import settings
-from django.contrib.auth import logout
+from django.contrib.auth import login, logout
 from django.core.mail import send_mail
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
@@ -79,6 +79,7 @@ class RegisterView(APIView):
         )
 
         auth_token, _ = Token.objects.get_or_create(user=user)
+        login(request, user)
         return Response(
             {
                 "message": "User registered successfully. A verification link has been sent to your email.",
@@ -139,6 +140,7 @@ class LoginView(APIView):
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
         user = serializer.validated_data["user"]
+        login(request, user)
         token, _ = Token.objects.get_or_create(user=user)
 
         return Response(

@@ -1,7 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, FileSearch } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
@@ -11,12 +11,13 @@ export const Footer: React.FC = () => {
           {/* Brand Info */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded bg-primary text-primary-foreground font-mono text-xs font-bold">
-                IP
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground text-xs font-bold shadow-subtle">
+                <FileSearch className="h-3.5 w-3.5" />
               </span>
-              <span className="text-base font-bold text-text">
-                {siteConfig.name}
-              </span>
+              <div className="flex items-baseline gap-1">
+                <span className="text-base font-extrabold tracking-tight text-text">IPO</span>
+                <span className="text-base font-bold text-primary">Lens</span>
+              </div>
             </div>
             <p className="text-sm text-text-muted max-w-sm leading-relaxed">
               Automated financial metrics extraction, validation, and deterministic risk flag identification directly from official Indian IPO offer documents (DRHP & RHP).

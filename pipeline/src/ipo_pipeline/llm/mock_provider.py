@@ -22,7 +22,10 @@ class MockLLMProvider(LLMProvider):
         latency_seconds: float = 0.01,
         input_tokens: int = 150,
         output_tokens: int = 50,
-        model_name: str = "mock-model-v1",
+        model_name: str = "gemini-3.6-flash",
+        fallback_model_name: str = "gemini-3.5-flash",
+        simulate_primary_fallback: bool = False,
+        fallback_reason: str | None = None,
     ) -> None:
         self.canned_responses = canned_responses or {}
         self.generator_fn = generator_fn
@@ -31,6 +34,9 @@ class MockLLMProvider(LLMProvider):
         self.input_tokens = input_tokens
         self.output_tokens = output_tokens
         self.model_name = model_name
+        self.fallback_model_name = fallback_model_name
+        self.simulate_primary_fallback = simulate_primary_fallback
+        self.fallback_reason = fallback_reason
         self.call_count = 0
         self.last_prompt: str | None = None
         self.last_input_text: str | None = None
@@ -63,7 +69,6 @@ class MockLLMProvider(LLMProvider):
         elif response_model in self.canned_responses:
             content = self.canned_responses[response_model]
         else:
-            # Construct empty or default instance
             try:
                 content = response_model()
             except Exception as e:
@@ -71,11 +76,21 @@ class MockLLMProvider(LLMProvider):
                     f"Could not instantiate default mock for {response_model}: {e}"
                 ) from e
 
+        active_model = (
+            self.fallback_model_name
+            if self.simulate_primary_fallback
+            else self.model_name
+        )
+        was_fallback = self.simulate_primary_fallback
+        reason = self.fallback_reason if was_fallback else None
+
         return LLMResponse[T](
             content=content,
             raw_text=content.model_dump_json(),
             input_tokens=self.input_tokens,
             output_tokens=self.output_tokens,
             latency_seconds=self.latency_seconds,
-            model_name=self.model_name,
+            model_name=active_model,
+            was_fallback=was_fallback,
+            fallback_reason=reason,
         )

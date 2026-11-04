@@ -87,15 +87,19 @@ DEFAULT_SECTION_RULES: list[SectionRule] = [
         name="financial_information",
         patterns=[
             re.compile(
-                r"^\s*(?:SECTION\s+[IVXLCDM]+\s*[-–:]\s*)?FINANCIAL\s+INFORMATION",
+                r"^\s*(?:SECTION\s+[IVXLCDM]+\s*[-–:—\ufffd\x96~]?\s*)?FINANCIAL\s+INFORMATION",
                 re.I | re.M,
             ),
             re.compile(
-                r"^\s*(?:SECTION\s+[IVXLCDM]+\s*[-–:]\s*)?FINANCIAL\s+STATEMENTS",
+                r"^\s*(?:SECTION\s+[IVXLCDM]+\s*[-–:—\ufffd\x96~]?\s*)?FINANCIAL\s+STATEMENTS",
                 re.I | re.M,
             ),
             re.compile(
-                r"^\s*(?:SUMMARY\s+OF\s+)?RESTATED\s+FINANCIAL\s+(?:STATEMENTS|INFORMATION)",
+                r"^\s*(?:SUMMARY\s+OF\s+)?RESTATED\s+(?:FINANCIAL\s+)?(?:STATEMENTS?|INFORMATION)",
+                re.I | re.M,
+            ),
+            re.compile(
+                r"^\s*(?:SUMMARY\s+OF\s+)?RESTATED\s+STATEMENT\s+OF",
                 re.I | re.M,
             ),
         ],

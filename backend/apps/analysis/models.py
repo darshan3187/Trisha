@@ -4,6 +4,7 @@ import uuid
 from decimal import Decimal
 
 from django.conf import settings
+from django.core.serializers.json import DjangoJSONEncoder
 from django.db import models
 
 
@@ -79,6 +80,7 @@ class Report(models.Model):
         db_index=True,
     )
     data = models.JSONField(
+        encoder=DjangoJSONEncoder,
         help_text="Full structured report.json containing document metadata, validation, metrics, flags, and scorecard.",
     )
     schema_version = models.CharField(max_length=20, default="1.0.0")

@@ -200,7 +200,15 @@ class ExtractionOutput(BaseModel):
 
     group_status: dict[str, str] = Field(
         default_factory=dict,
-        description="Per-group extraction status: 'success', 'failed', 'cached', or 'skipped'",
+        description="Per-group extraction status: 'success', 'failed', 'cached', 'skipped', or 'review_required'",
+    )
+    group_models: dict[str, str] = Field(
+        default_factory=dict,
+        description="Records which model processed each extraction group (e.g., 'gemini-3.6-flash' or 'gemini-3.5-flash')",
+    )
+    review_required: dict[str, bool] = Field(
+        default_factory=dict,
+        description="Flags groups that require human review if fallback output failed validation",
     )
     verification_warnings: list[str] = Field(
         default_factory=list,

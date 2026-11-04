@@ -10,10 +10,12 @@ from ipo_pipeline.llm.errors import SpendLimitExceededError
 # PROVISIONAL / NEEDS HUMAN DECISION: Pricing estimates per 1,000,000 tokens (USD)
 # Models and API pricing change frequently. Re-verify with provider site before budgeting.
 DEFAULT_PRICING_PER_MILLION: dict[str, dict[str, float]] = {
-    "gemini-1.5-pro": {"input": 1.25, "output": 5.00},
-    "gemini-1.5-flash": {"input": 0.075, "output": 0.30},
+    "gemini-3.6-flash": {"input": 0.075, "output": 0.30},
+    "gemini-3.5-flash": {"input": 0.075, "output": 0.30},
     "gemini-2.5-pro": {"input": 1.25, "output": 5.00},
     "gemini-2.5-flash": {"input": 0.075, "output": 0.30},
+    "gemini-1.5-pro": {"input": 1.25, "output": 5.00},
+    "gemini-1.5-flash": {"input": 0.075, "output": 0.30},
     "default": {"input": 1.00, "output": 4.00},
 }
 

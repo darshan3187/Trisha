@@ -1,4 +1,5 @@
 import * as React from "react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Footnote } from "@/components/ui/Footnote";
 import { ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react";
@@ -24,20 +25,20 @@ export const Hero: React.FC = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
-              <a
-                href="#how-it-works"
+              <Link
+                href="/upload"
                 className="w-full sm:w-auto inline-flex h-11 items-center justify-center rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-card hover:bg-primary-hover transition-colors gap-2"
               >
                 <span>Upload a Prospectus</span>
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
 
-              <a
-                href="#sample-preview"
+              <Link
+                href="/reports"
                 className="w-full sm:w-auto inline-flex h-11 items-center justify-center rounded-md border border-border bg-surface px-6 text-sm font-medium text-text hover:bg-surface-subtle transition-colors"
               >
                 Explore Sample Analysis
-              </a>
+              </Link>
             </div>
 
             <p className="text-xs text-text-subtle pt-1">

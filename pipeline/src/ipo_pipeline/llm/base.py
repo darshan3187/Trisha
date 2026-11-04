@@ -17,6 +17,9 @@ class LLMResponse(BaseModel, Generic[T]):
     output_tokens: int = 0
     latency_seconds: float = 0.0
     model_name: str = ""
+    was_fallback: bool = False
+    fallback_reason: str | None = None
+    retries_attempted: int = 0
 
 
 class LLMProvider(ABC):

@@ -1,6 +1,5 @@
 """Views for prospectus upload, inspection, deletion, and authenticated streaming."""
 
-from django.db.models import Q
 from django.http import FileResponse, Http404
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics, permissions, status
@@ -26,17 +25,29 @@ from .storage import get_document_storage
 class DocumentUploadView(APIView):
     """Upload DRHP/RHP PDF with quota verification and SHA-256 deduplication."""
 
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.AllowAny]
 
     def post(self, request):
-        check_user_upload_quota(request.user)
+        if request.user and request.user.is_authenticated:
+            user = request.user
+            visibility = "private"
+        else:
+            from apps.accounts.models import User
+
+            user, _ = User.objects.get_or_create(
+                email="public@ipolens.internal",
+                defaults={"is_verified": True, "role": "user"},
+            )
+            visibility = "public"
+
+        check_user_upload_quota(user)
 
         serializer = DocumentUploadSerializer(data=request.data)
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
         # Save document
-        doc = serializer.save(owner=request.user)
+        doc = serializer.save(owner=user, visibility=visibility)
 
         # Deduplication check: Has this exact document been analyzed already?
         from apps.analysis.models import Report
@@ -70,20 +81,17 @@ class DocumentUploadView(APIView):
 class DocumentListView(generics.ListAPIView):
     """List documents owned by the user plus pre-loaded public prospectuses."""
 
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.AllowAny]
     serializer_class = DocumentListSerializer
 
     def get_queryset(self):
-        user = self.request.user
-        return Document.objects.filter(Q(owner=user) | Q(visibility="public")).order_by(
-            "-created_at"
-        )
+        return Document.objects.all().order_by("-created_at")
 
 
 class DocumentDetailView(generics.RetrieveAPIView):
     """Retrieve metadata for a specific document."""
 
-    permission_classes = [permissions.IsAuthenticated, IsOwnerOrPublic]
+    permission_classes = [IsOwnerOrPublic]
     serializer_class = DocumentDetailSerializer
     queryset = Document.objects.all()
 
@@ -103,11 +111,20 @@ class DocumentDeleteView(generics.DestroyAPIView):
 
 @extend_schema(responses={200: bytes})
 class DocumentDownloadView(APIView):
-    """Authenticated streaming endpoint for downloading the source prospectus PDF."""
+    """Streaming endpoint for downloading the source prospectus PDF."""
 
-    permission_classes = [permissions.IsAuthenticated, IsOwnerOrPublic]
+    permission_classes = [IsOwnerOrPublic]
 
     def get(self, request, pk):
+        # Support token authentication via query parameter for iframes that do not carry headers
+        token_key = request.query_params.get("token")
+        if token_key and not request.user.is_authenticated:
+            from rest_framework.authtoken.models import Token
+
+            token_obj = Token.objects.filter(key=token_key).select_related("user").first()
+            if token_obj:
+                request.user = token_obj.user
+
         try:
             doc = Document.objects.get(pk=pk)
         except Document.DoesNotExist as e:
@@ -123,5 +140,5 @@ class DocumentDownloadView(APIView):
 
         # Stream file safely without exposing internal storage path in URLs
         response = FileResponse(open(abs_path, "rb"), content_type="application/pdf")
-        response["Content-Disposition"] = f'attachment; filename="{doc.original_filename}"'
+        response["Content-Disposition"] = f'inline; filename="{doc.original_filename}"'
         return response

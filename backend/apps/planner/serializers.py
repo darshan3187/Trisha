@@ -62,6 +62,28 @@ class ExitPlanSerializer(serializers.ModelSerializer):
         )
         read_only_fields = ("id", "document_title", "created_at", "updated_at")
 
+    def to_internal_value(self, data):
+        data = data.copy() if hasattr(data, "copy") else dict(data)
+        if "rules" not in data:
+            rule_keys = [
+                "target_gain_percent",
+                "stop_loss_percent",
+                "sell_quantity_percent",
+                "strategy_note",
+            ]
+            rules = {k: data.pop(k) for k in rule_keys if k in data}
+            if rules:
+                data["rules"] = rules
+        return super().to_internal_value(data)
+
+    def to_representation(self, instance):
+        ret = super().to_representation(instance)
+        rules = ret.get("rules") or {}
+        for k, v in rules.items():
+            if k not in ret:
+                ret[k] = v
+        return ret
+
     def validate_document_id(self, value):
         user = self.context["request"].user
         doc = Document.objects.filter(pk=value).first()

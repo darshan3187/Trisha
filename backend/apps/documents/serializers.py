@@ -57,7 +57,7 @@ class DocumentUploadSerializer(serializers.Serializer):
 
         return uploaded_file
 
-    def save(self, owner=None) -> Document:
+    def save(self, owner=None, visibility=None) -> Document:
         uploaded_file = self.validated_data["file"]
         doc_type = self.validated_data.get("document_type", "DRHP")
 
@@ -85,8 +85,13 @@ class DocumentUploadSerializer(serializers.Serializer):
         is_clean, scan_msg = scanner.scan(abs_path)
         status_val = "clean" if is_clean else "quarantined"
 
+        doc_visibility = (
+            visibility if visibility is not None else ("public" if not owner else "private")
+        )
+
         document = Document.objects.create(
             owner=owner,
+            visibility=doc_visibility,
             file_path=storage_key,
             sha256=digest,
             original_filename=uploaded_file.name[:255],

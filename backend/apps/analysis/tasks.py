@@ -78,19 +78,24 @@ def process_analysis_job(self, job_id: str, scoring_mode: str = "facts_only") ->
             doc.company_name = company_name
             doc.save(update_fields=["company_name"])
 
-        # Persist report in PostgreSQL
+        # Normalize report_data into clean JSON primitives (converts Decimal to string/number)
+        import json
+
+        clean_report_data = json.loads(json.dumps(report_data, default=str))
+
+        # Persist report in PostgreSQL / SQLite
         report, _ = Report.objects.update_or_create(
             document=doc,
             defaults={
-                "data": report_data,
-                "schema_version": report_data.get("provenance", {}).get(
+                "data": clean_report_data,
+                "schema_version": clean_report_data.get("provenance", {}).get(
                     "extraction_schema_version", "1.0.0"
                 ),
-                "rules_version": report_data.get("provenance", {}).get(
+                "rules_version": clean_report_data.get("provenance", {}).get(
                     "scoring_rules_version", "1.0.0"
                 ),
                 "scoring_mode": scoring_mode,
-                "disclaimer_key": report_data.get("disclaimer", {}).get(
+                "disclaimer_key": clean_report_data.get("disclaimer", {}).get(
                     "disclaimer_key", "STANDARD_EDUCATIONAL_DISCLAIMER_V1"
                 ),
             },

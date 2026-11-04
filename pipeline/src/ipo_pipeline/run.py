@@ -230,6 +230,10 @@ def run_pipeline(
             "issue_structure": metrics.issue_structure.model_dump(),
             "peer_comparison": metrics.peer_comparison.model_dump(),
         },
+        "financial_statements": [
+            fy.model_dump() for fy in getattr(extraction.financials, "years", [])
+        ],
+        "objects_of_issue": extraction.objects_of_issue.model_dump(),
         "red_flags": flags.model_dump(),
         "llm_review": llm_review.model_dump(),
         "scorecard": scorecard.model_dump(),
@@ -242,6 +246,13 @@ def run_pipeline(
             "llm_model": getattr(
                 active_provider, "config", LLMConfig(provider="mock")
             ).model_name,
+            "llm_fallback_model": getattr(
+                active_provider, "config", LLMConfig(provider="mock")
+            ).fallback_model_name,
+            "extraction_group_models": getattr(extraction, "group_models", {}),
+            "review_required_groups": [
+                k for k, v in getattr(extraction, "review_required", {}).items() if v
+            ],
         },
         "disclaimer": {
             "disclaimer_key": "STANDARD_EDUCATIONAL_DISCLAIMER_V1",
